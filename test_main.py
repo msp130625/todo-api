@@ -35,3 +35,9 @@ def test_delete_task():
 
 def test_missing_task_returns_404():
     assert client.post("/tasks/9999/complete").status_code == 404
+
+def test_get_one_task():
+    task = client.post("/tasks", json={"title": "Read a book"}).json()
+    response = client.get(f"/tasks/{task['id']}")
+    assert response.status_code == 200
+    assert response.json() == task
