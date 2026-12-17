@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-app = FastAPI(title="To-Do API")
+app = FastAPI(title="To-Do API v1.2")
 
 
 class TaskIn(BaseModel):
